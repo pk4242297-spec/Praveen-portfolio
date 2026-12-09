@@ -14,7 +14,7 @@ const dots=D.map((o,i)=>{const b=document.createElement('button');b.setAttribute
 /* geometry + canvases */
 const hero=$('#hero'),st=$('#stage'),cv=$('#rc'),cx=cv.getContext('2d'),dc=$('#dc'),dx=dc.getContext('2d');
 let W,H,CX,CY,R,RI,IW,IH,DELTA,SEG,heroTop,dpr,mob,pos=0,posS=0,vel=0,last=-9,act=-1,dragging=false;
-function geo(){W=innerWidth;H=innerHeight;mob=W<860;dpr=Math.min(devicePixelRatio||1,1.5);
+function geo(){W=innerWidth;H=st.clientHeight||innerHeight;mob=W<860;dpr=Math.min(devicePixelRatio||1,1.5);
  if(mob){R=1.5*W;CX=.5*W;CY=.5*H+R;IW=.74*W;RI=R-.2*H;DELTA=.92*W/RI}else{R=1.45*W;CX=.6*W;CY=.29*H+R;IW=.31*W;RI=R-.27*H;DELTA=.47*W/RI}
  IH=IW*.672;SEG=.8*H;hero.style.height=(H+(N-1)*SEG)+'px';heroTop=hero.offsetTop;
  [cv,dc].forEach(c=>{c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px'});
@@ -105,5 +105,5 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return
 $$('.rv').forEach(e=>io.observe(e));
 
 const P=['+91','95854','66422'];$('#ph').onclick=function(){const n=P.join('');this.outerHTML=`<a href="tel:${n}">${P[0]} ${P[1]} ${P[2]}</a>`};
-addEventListener('resize',()=>{geo();ring()});
+let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;geo();ring()});
 geo();document.fonts&&document.fonts.ready.then(()=>{geo()});requestAnimationFrame(loop);
